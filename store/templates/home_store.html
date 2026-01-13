@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1 style="text-align: center;">Bem Vindo a Sapiens Store <br></h1><br>   
+    <h2>A home precisa exibir todos os produtos por enquanto</h2>
+    <h3>Categorias de Produtos ('Barra de navegacao lateral')</h3>
+    {% for category in category_catalog %}
+        {% if category.is_active == True %}
+            <a href="{{category.get_absolute_url}}">{{category.name}}</a>
+            <br>
+        {% endif %}
+    {% endfor %}
+{% endblock content %}

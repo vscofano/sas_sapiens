@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+<h1>Funil de Vendas {{detail_funnel.name}}</h1>
+<br><span style="color: red;">OBS: Com o tempo podemos editar essa página e deixar a exibicao como no curso sexy canvas</span>
+<h2 style="color: coral;">Exibir dados como cliques nos artigos, quantas pessoas foram no artigo 1 no artigo 2, quantas pessoas chegaram ate o ultimo artigo, quantas pessoas cadastraram o e-mail, quanto tempo o usuario passa em cada artigo, o funil direciona o usuario pra pagina de venda ?<span style="color: blue;">nessa pagina tera uma mini analise de dados do desempenho do funil com os dados produzidos do propio google analitics, nada de muito esplendoroso, apenas um visual basico com as informações necessarias para tirar insights do funil e depois a medida que for estudando vamos lancando analise de dados melhores juntando com a inteligencia artificial das redes sociais</span></h2>
+<ul>
+    <li>Produto:{{detail_funnel.product}}</li>
+    {% for x in detail_funnel.avatar.all %}
+        <li>Nome: {{x.nome}}</li>
+        <li>Sexo: {{x.sexo}}</li>
+        <li>Idade: {{x.faixa_etaria}}</li>
+        <li>Classe Social: {{x.classe_social}}</li>
+        <li>Posição na piramide: {{x.piramide_maslow}}</li>
+        <li>Dores: {{x.dores}}</li>
+        <li>Desejos: {{x.desejos}}</li>
+        <li>Descrição Detalhada: {{x.descrição}}</li>
+    {% endfor %}
+        <li>Artigos:
+            <ol>
+                {% for x in detail_funnel.articles.all %}
+                <li><a href="{{x.get_absolute_url}}">{{x}}</a></li> <br>
+                {% endfor %}
+            </ol>
+        </li>
+        <br>
+        <ul><h3>Captura</h3>
+            <li>Quizz: {{detail_funnel.quizz}}</li>
+            <li><a style="color: green;" href="">Direcionamento para detalhes do quizz (Quizz com get_absolute_URL) <br>CRIAR, EDITAR, DELETAR</a></li>
+        </ul>
+    </li>
+    <li><a href="{{detail_funnel.funnel_articles.artigo_fundo.get_absolute_url}}">{{detail_funnel.funnel_articles.artigo_fundo}}</a></li>
+    <li>Criado em: {{detail_funnel.created_at}}</li>
+    <li>Ultima Edição: </li>
+    <li>Total de Investido</li>
+    <li>Total de Vendas</li>
+    <li>Lucro</li> <br>
+    <button><a href="#">voltar</a></button>
+    <button><a href="#">Apaga Funil de Vendas</a></button>
+    <button><a href="#">Editar Funil de Vendas</a></button>
+</ul>
+
+{% endblock content %}

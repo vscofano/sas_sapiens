@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Editar Meu Perfil de Usuario</h1>
+    <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <ul>
+      <li><a href="{% url 'change_email' %}">Editar e-mail</a></li>
+      <li><a href="{% url 'password_change' %}">Trocar Senha</a></li>
+    </ul>
+    <button type="submit" class="btn btn-success">Salvar</button>
+    <a href="{% url 'my_profile' data_profile.pk %}" class="btn btn-secondary">Cancelar</a>
+  </form>
+{% endblock %}

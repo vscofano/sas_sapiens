@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+    <h1>Categoria: {{detail_category.name}}</h1>
+    <p>Descrição: {{detail_category.description}}</p>
+    <br><br>
+    {% for p in products %}
+        <div>
+            <br>
+            <a href="{{p.get_absolute_url}}">
+            <img src="{% static 'img/products/' %}{{p.image}}" alt="{{p.name}}" width="300">
+            <h2>{{ p.name }}<span>R$ {{p.price}}</span></h2> 
+            
+           
+            <br>
+            </a>    
+        </div> <br>
+
+    {% endfor %}
+{% endblock content %}

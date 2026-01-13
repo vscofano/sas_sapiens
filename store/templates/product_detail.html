@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+   <img src="{% static 'img/products/' %}{{detail_product.image}}" alt="{{detail_product.name}}" width="300">
+   <h1>Produto: {{detail_product.name}}</h1>
+   <ul>
+    <li>{{detail_product.old_price}}</li>
+    <li>{{detail_product.price}}</li>
+   </ul>
+   {% if detail_product.sales_price %} 
+Was: <del>$ {{ detail_product.old_price }}, </del> 
+   <br /> 
+   Descount: $ {{ detail_product.sales_price }} <br>
+   Now: $ {{ detail_product.price }} 
+   {% else %} 
+   Price: $ {{ detail_product.price }} 
+   {% endif %} 
+<br> <br>
+<form method="post" action="{% url 'add_to_cart' %}">
+   {% csrf_token %}
+   <input type="hidden" name="product_slug" value="{{ detail_product.slug }}">
+   <label for="quantity">Quantidade:</label>
+   <input type="number" name="quantity" value="1" min="1" />
+   <button type="submit">Adicionar ao Carrinho</button>
+ </form>
+    <br> <br>
+
+<h3>Categorias que o produto pertence:</h3>
+   {% for x in categories %}
+    <li>{{x.name}} <br>Descrição: {{x.description}}</li>
+   {%endfor%}
+
+{% endblock content %}

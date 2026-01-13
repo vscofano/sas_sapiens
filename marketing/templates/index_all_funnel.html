@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+    <h1>Exibição de todos Funis de Venda Cadastrado</h1>
+    <h2 style="color: greenyellow;">VOCE PRECISA EDITAR O BANCO DE DADOS E DEIXAR A ARQUITETURA MELHORADA</h2>
+    <ul> <h2>Menu: O que deseja Fazer ?</h2>
+        <button><a href="#">Criar novo Funil de Venda</a></button>
+        <button><a href="#">Dashboard desempenho</a></button>
+    </ul>
+    
+    <form method="get" action="/search/results">
+        {% csrf_token %}
+        <label for="q">Pesquisar Funil:
+            <input type="text" name="q" id="q" /> 
+            <input type="submit" value="Search" />
+        </label>
+        <label for="q">Pesquisar Artigo:
+            <input type="text" name="q" id="q" /> 
+            <input type="submit" value="Search" />
+        </label>
+
+    </form>
+
+    {% for funnel in list_funnels %}
+    <div style="border-style: solid; border-width: 0.5px; width: 30%; margin-top: 20px; padding: 10px;"> <br>
+            ATIVO: TRUE OR FALSE <br>
+            Total de vendas : X <br>
+            <h2>{{funnel.name}}</h2>
+            <ul>
+            <li>Produto: {{funnel.product}}</li>
+            <li>Teste Perfil Lead : {{funnel.quizz}}</li>
+            <li>Artigos: 
+                <ol>
+                    {% for artigos in funnel.articles.all %}
+                        <li>{{ artigos.title }}</li> <br>
+                    {% endfor%}
+                </ol>
+
+            </li>
+            <button><a href="{{ funnel.get_absolute_url }}">Ver Detalhes do Funil de Vendas</a></button>
+            <button><a href="#">Editar Funil de Vendas</a></button>
+            <button><a href="#">Apagar Funil de Vendas</a></button>
+            <ul>
+    </div>
+    {% endfor %}
+{% endblock content %}

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% if page_title %} {{page_title}} - {% endif %} {{site_name}}{% endblock %}</title>
+   
+</head>
+<body>
+
+    <header>
+        <h1>Minha Aplicação (click redireciona o usuario de onde ele veio)</h1>
+        <nav>
+            <a href="{% url 'login' %}?next={{ next }}">Login</a>
+            <a href="{% url 'signup' %}?next={{ next }}">Cadastro</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'logout' %}">Sair</a>
+                <a href="{% url 'password_change' %}">Trocar Senha</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}
+
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Sapiens</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+{% load static %}
+{% load tags %}
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="{{meta_keywords}}">
+    <meta name="description" content="{{meta_description}}">
+    <title>{% block title %}{% if page_title %} {{page_title}} - {% endif %} {{site_name}}{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <script src="https://js.stripe.com/v3/"></script> 
+    <script src="{% static 'js/main.js' %}"></script>
+</head>
+<body>
+    <header>
+        <div class="nav-left">
+            <ul>
+            <li><a href="{% url 'blog_index' %}">Blog</a></li>
+            <li><a href="{% url 'index_store' %}">Store</a></li>
+            <li><a href="{% url 'index_funil' %}">Exibir Funils</a></li>
+            <li>{% cart_summary %}</li>
+        </ul>
+        </div>
+        <div class="nav-rigth">
+            {% if user.is_authenticated %}
+            <h1>Olá {{ user.username }} Seja Bem Vindo Sapiens.com</h1>
+            <a href="{% url 'my_profile' user.pk %}">Meu Perfil</a> <br> <br>
+            <form action="{% url 'logout' %}" method="post">
+                {% csrf_token %}
+                <button type="submit">Log Out</button>
+            </form>
+        {% else %}
+            <p>You are not logged in</p>
+            <a href="{% url 'login' %}?next={{ request.path }}">Log In</a>
+        {% endif %}
+        </div>
+
+    </header>
+    <hr>
+    <main class="seo_dinamico_profundidade_funil">
+        {% block content %}
+        
+        {% endblock content %}
+    </main>
+    <hr>
+    {% flatpage_footer_links %}   
+</body>
+</html>

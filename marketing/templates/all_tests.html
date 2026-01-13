@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+    <h1>Testes de Perfil / Questionarios</h1>
+    <div>
+        {% for test in list_test  %}
+                <ul>
+                    <li>{{ test.nome }}</li>
+                    <li><a href="{{test.get_absolute_url}}">Detalhe do Teste</a></li>
+                </ul>
+        {% endfor %}
+    </div>
+
+{% endblock %} 

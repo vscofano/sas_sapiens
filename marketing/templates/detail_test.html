@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>{{ test_detail.nome }}</h1>
+        {% for questao in test_detail.questoes.all  %}
+            {{ questao.texto }}
+                    {% for alternativa in questao.alternativas.all %}
+                        <ul><li>{{alternativa.tipo}} | {{alternativa.texto}} </li></ul>
+                    {% endfor %}
+        {% endfor %}
+{% endblock %}

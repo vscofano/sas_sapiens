@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<form method="get" action="/search/results">
+    {% csrf_token %}
+    <label for="q">Pesquisar Artigo:
+        <input type="text" name="q" id="q" /> 
+        <input type="submit" value="Search" />
+    </label>
+</form>
+
+<h1 style="text-align: center;">Página Home do blog <br></h1> <br>
+<span>Deixar a exibição parecido com o blog do tim</span> <br>
+{% for category in article_category %}
+<div style="display: inline-block; width: 45%; margin-left: 20px; margin-bottom: 20px;">
+    <div style="background-color: rgba(175, 162, 162, 0.349); border-radius: 10px; text-align: center; padding: 5px" class="post_entry">
+        <h2><a href="{{ article_category.get_absolute_url }}">{{ category.name }}</a></h2>
+        <p>{{ category.meta_description }}</p>
+    </div>
+</div>
+{% endfor %}    
+
+{% for article in list_article %}
+        <div style="display: inline-block; width: 45%; margin-left: 20px; margin-bottom: 20px;">
+            <div style="background-color: rgba(175, 162, 162, 0.349); border-radius: 10px; text-align: center; padding: 5px" class="post_entry">
+                <h2><a href="{{ article.get_absolute_url }}">{{article.title}}</a></h2>
+                <p>{{article.description}}</p>
+            </div>
+        </div>
+    {% endfor %}
+{% endblock content %}

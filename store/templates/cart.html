@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Página de Carrinho</h1>
+
+{% if cart_items %}
+    <table>
+        {% for item in cart_items %}
+        <tr>
+            <form action="" method="post">
+                {% csrf_token %}
+                <td>{{ item.name }}</td>
+                <td>{{ item.price }}</td>
+                <td>
+                    <input type="number" name="quantity" value="{{ item.quantity }}" min="1">
+                    <input type="hidden" name="item_id" value="{{ item.id }}">
+                    <button type="submit" name="submit" value="Atualizar">Atualizar</button>
+                </td>
+                <td>
+                    <button type="submit" name="submit" value="Remover">Remover</button>
+                </td>
+                <td>Subtotal: R$ {{ item.total }}</td>
+            </form>
+        </tr>
+        {% endfor %}
+    </table>
+    <p>Total do Carrinho: R$ {{ cart_subtotal }}</p>
+    <form action="">
+        <button type="submit">Finalizar Pedido</button>
+    </form>
+    <div><h1>Lista de itens Recomendados</h1>
+        <ul>
+            <li>Produto N</li>
+        </ul>
+    </div>
+    <div>
+        <h1>Mais Vendidos nas categorias do produto</h1>
+        <ul>
+            <li>Produto N</li>
+        </ul>
+    </div>
+{% else %}
+    <p>Seu carrinho está vazio</p>
+{% endif %}
+{% endblock %}
